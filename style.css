@@ -1,0 +1,277 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e1b4b,
+            #312e81
+        );
+
+    color: white;
+}
+
+.container{
+    width: 100%;
+    max-width: 550px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 28px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.35);
+
+    animation: surgir 0.6s ease;
+}
+
+.topo{
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.topo h1{
+    font-size: 34px;
+
+    margin-bottom: 8px;
+
+    font-weight: 700;
+}
+
+.topo p{
+    color: #cbd5e1;
+
+    font-size: 15px;
+}
+
+.input-area{
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.input-area input{
+    flex: 1;
+
+    padding: 16px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.12);
+
+    color: white;
+
+    font-size: 15px;
+
+    transition: 0.3s;
+}
+
+.input-area input::placeholder{
+    color: #d1d5db;
+}
+
+.input-area input:focus{
+    background: rgba(255,255,255,0.18);
+
+    transform: scale(1.02);
+}
+
+.input-area button{
+    border: none;
+
+    padding: 16px 22px;
+
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+    );
+
+    color: white;
+
+    font-weight: 600;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.input-area button:hover{
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 20px rgba(99,102,241,0.4);
+}
+
+ul{
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 18px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,0.10);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    animation: aparecer 0.3s ease;
+
+    transition: 0.3s;
+}
+
+li:hover{
+    transform: translateX(4px);
+
+    background: rgba(255,255,255,0.14);
+}
+
+.tarefa-texto{
+    font-size: 15px;
+
+    word-break: break-word;
+}
+
+.acoes{
+    display: flex;
+
+    gap: 10px;
+}
+
+.concluir,
+.excluir{
+    border: none;
+
+    padding: 10px 12px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.concluir{
+    background: #22c55e;
+
+    color: white;
+}
+
+.concluir:hover{
+    background: #16a34a;
+}
+
+.excluir{
+    background: #ef4444;
+
+    color: white;
+}
+
+.excluir:hover{
+    background: #dc2626;
+}
+
+.concluida .tarefa-texto{
+    text-decoration: line-through;
+
+    opacity: 0.6;
+}
+
+@keyframes aparecer{
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes surgir{
+    from{
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media(max-width: 600px){
+
+    .container{
+        padding: 25px;
+    }
+
+    .input-area{
+        flex-direction: column;
+    }
+
+    .input-area button{
+        width: 100%;
+    }
+
+    li{
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .acoes{
+        width: 100%;
+    }
+
+    .concluir,
+    .excluir{
+        flex: 1;
+    }
+}
